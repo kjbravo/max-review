@@ -23,7 +23,7 @@
 /* ===== BASE (keep this) ===== */
 :root{
   --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s6:48px;   /* spacing scale: multiples of 8 */
-  --h1:clamp(40px,min(6.2vw,11vh),96px);        /* headline size: the anchor every hero size and gap derives from */
+  --h1:clamp(27px,min(4.6vw,11vh),88px);        /* headline size: the anchor every hero size and gap derives from */
   --ui:clamp(14px,.5vw + 8px,16px);             /* nav and top-bar button type: 14px phone, ~15.8px at 1568, 16px at 1920 */
   --pad:clamp(24px,2.2vw,40px);                 /* one side padding for top bar, content and footer */
   --padL:max(var(--pad),env(safe-area-inset-left));
@@ -79,12 +79,13 @@ main::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none
 
 /* ===== 2 HERO — START ===== */
 .hero{display:flex;align-items:center;justify-content:center;text-align:center;padding:0}
-@media (max-width:560px){:root{--h1:clamp(36px,min(12vw,9vh),48px)}}   /* phone: bigger type ratio, three balanced lines: Evolve your / life and work / with [logo] Max */
+@media (max-width:600px){:root{--h1:clamp(22px,min(8.2vw,9vh),46px)}}
+@media (max-width:340px){:root{--h1:clamp(22px,7.2vw,46px)}}   /* phone: one line would be ~18px (too small to read), so two balanced lines: Evolve your life / and work with [logo] Max */
 .hero h1{font-size:var(--h1);line-height:1.05;letter-spacing:-.04em;font-weight:600;max-width:none;margin:0 auto calc(var(--h1)*.5);margin-bottom:round(var(--h1)*.5,8px);text-wrap:balance}
 /* headline motion: words rise 20px and fade in (900ms, 110ms stagger), then a bright band sweeps across each word every 5.6s.
    Resting state is visible text: if animations are off or fail, the headline is still fully readable. */
-.hero h1 .br{white-space:pre}.hero h1 .br::after{content:"\A"}
-@media (max-width:560px){.hero h1 .br{white-space:normal}.hero h1 .br::after{content:none}}   /* phone: no forced break, the span is just the space between "life" and "and" */   /* forced line break after "life" (desktop and tablet) without a <br>, so the text itself stays one sentence */
+.hero h1{white-space:nowrap}   /* laptop, desktop, tablet: the whole headline stays on ONE line, no forced break */
+@media (max-width:600px){.hero h1{white-space:normal}}   /* phone: wraps (see --h1 above) */   /* phone: no forced break, the span is just the space between "life" and "and" */   /* forced line break after "life" (desktop and tablet) without a <br>, so the text itself stays one sentence */
 .hero h1 .w{display:inline-block;padding:.1em .04em;margin:-.1em -.04em;will-change:transform,opacity;
   color:var(--fg);animation:rise .9s cubic-bezier(.22,.61,.36,1) backwards;animation-delay:calc(var(--i)*110ms)}
 @supports ((background-clip:text) or (-webkit-background-clip:text)){
@@ -130,7 +131,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 calc(24px + env(safe-area
       <a href="enterprise.html">Enterprise</a>
       <a href="government.html">Government</a>
       <a href="students.html">Students</a>
-      <a href="robotics.html">Robotics</a>
+      <a href="#">Robotics</a>
       <a href="#">Developers</a>
       <a href="#">Researchers</a>
     </nav>
