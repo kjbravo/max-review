@@ -120,15 +120,24 @@ main::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none
 /* ===== 2b PILLARS — END ===== */
 
 /* ===== 3 FOOTER — START ===== */
-footer{border-top:1px solid var(--line);padding:24px 0 calc(24px + env(safe-area-inset-bottom));font-size:13px}
-@media (max-height:760px){footer{padding:16px 0 calc(16px + env(safe-area-inset-bottom))}}
-.cols{display:grid;grid-template-columns:repeat(3,max-content);justify-content:start;column-gap:clamp(32px,6vw,112px)}   /* one tidy block, left edge = logo edge */
-.cols h4{font-size:clamp(12px,.2vw + 9px,13px);line-height:16px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;margin-bottom:var(--s1)}
-.cols a{display:block;color:var(--muted);font-size:clamp(13px,.3vw + 8.3px,14px);letter-spacing:-.005em;padding:0;line-height:24px}
-@media (max-width:1040px){.cols a{position:relative}}
-@media (max-width:560px){.cols{grid-template-columns:repeat(3,auto);column-gap:var(--s3)}.cols h4{min-height:32px;margin-bottom:4px}.cols a{white-space:nowrap}.fine{margin-top:var(--s1)}}
-.cols a:hover{color:var(--fg)}
-.fine{margin-top:var(--s2);color:var(--muted);font-size:12px;line-height:16px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+footer{border-top:1px solid var(--line);padding:28px 0 calc(20px + env(safe-area-inset-bottom));font-size:13px}
+@media (max-height:760px){footer{padding:16px 0 calc(10px + env(safe-area-inset-bottom))}}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));column-gap:var(--s4);align-items:start}   /* same side padding as the top bar: wordmark sits under the logo, columns share the rest of the width */
+.flogo{gap:10px;font-size:20px;color:var(--fg)}
+.flogo .logo-mark{width:24px}
+.fgrid h4{font-size:clamp(12px,.2vw + 9px,13px);line-height:16px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--fg);margin-bottom:var(--s1)}
+.fgrid .fl a{display:block;color:var(--muted);font-size:clamp(13px,.3vw + 8.3px,14px);letter-spacing:-.005em;line-height:24px}
+.fgrid .fl a:hover{color:var(--fg)}
+.fine{grid-column:1/-1;margin-top:var(--s3);padding-top:var(--s2);border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:16px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+@media (max-height:760px){.fine{margin-top:12px;padding-top:8px}}
+@media (max-width:560px){   /* phone: light, tidy 2-column grid */
+  .fgrid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s3);row-gap:var(--s2)}
+  .flogo{display:none}
+  .fgrid h4{margin-bottom:4px}
+  .fgrid .fl a{white-space:nowrap}
+  .fine{grid-column:2;grid-row:2;align-self:end;margin:0;padding:0;border-top:0}
+}
+@media (max-width:560px) and (max-height:720px){footer{padding:14px 0 calc(10px + env(safe-area-inset-bottom))}.fgrid{row-gap:8px}}   /* short phone (375x667) */
 /* ===== 3 FOOTER — END ===== */
 </style>
 </head>
@@ -183,12 +192,13 @@ footer{border-top:1px solid var(--line);padding:24px 0 calc(24px + env(safe-area
 <!-- ===== 3 FOOTER — START ===== -->
 <footer>
   <div class="wrap">
-    <div class="cols">
-      <div><h4>Enterprise</h4><a href="enterprise.html#contact">Contact sales</a><a href="enterprise.html">Security</a><a href="enterprise.html">Pricing</a></div>
-      <div><h4>Developers</h4><a href="#">Docs</a><a href="#">API</a><a href="#">Community</a></div>
-      <div><h4>Education / Students</h4><a href="students.html">For students</a><a href="#">For schools</a><a href="#">Guides</a></div>
+    <div class="fgrid">
+      <a class="logo flogo" href="index.html" aria-label="Max, home"><span class="logo-mark" aria-hidden="true"></span><span>Max</span></a>
+      <nav class="fl" aria-label="Solutions"><h4>Solutions</h4><a href="enterprise.html">Enterprise</a><a href="government.html">Government</a><a href="students.html">Students</a></nav>
+      <nav class="fl" aria-label="Build"><h4>Build</h4><a href="robotics.html">Robotics</a><a href="developers.html">Developers</a><a href="researchers.html">Researchers</a></nav>
+      <nav class="fl" aria-label="Contact"><h4>Contact</h4><a href="enterprise.html#contact">Contact sales</a></nav>
+      <p class="fine">© 2026 Max</p>
     </div>
-    <p class="fine">© Max</p>
   </div>
 </footer>
 <!-- ===== 3 FOOTER — END ===== -->
