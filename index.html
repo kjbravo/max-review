@@ -12,7 +12,7 @@
   its own styles or script) a matching "START/END" block in <style> and <script>.
   To remove a section: delete from its START comment to its END comment in each
   of the three places. Nothing else depends on it.
-  Sections: 1 TOP BAR · 2 HERO · 3 BELIEF · 4 CHAT MOCK · 5 FOOTER
+  Sections: 1 TOP BAR · 2 HERO · 3 BELIEF · 4 FOOTER
 -->
 
 <style>
@@ -66,25 +66,6 @@ h2{font-size:28px;font-weight:600;letter-spacing:-.02em;margin-bottom:8px}
 @media (max-width:760px){.belief{padding:80px 0}}
 /* ===== 3 BELIEF — END ===== */
 
-/* ===== 4 CHAT MOCK — START ===== */
-/* gentle looping: each step fades in at its own moment, then all fade out together */
-.s{opacity:0;animation:9s ease-in-out infinite both}
-.s1{animation-name:a1}.s2{animation-name:a2}.s3{animation-name:a3}.s4{animation-name:a4}
-@keyframes a1{0%{opacity:0;transform:translateY(6px)}6%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
-@keyframes a2{0%,18%{opacity:0;transform:translateY(6px)}26%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
-@keyframes a3{0%,38%{opacity:0;transform:translateY(6px)}46%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
-@keyframes a4{0%,58%{opacity:0;transform:translateY(6px)}66%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
-@media (prefers-reduced-motion: reduce){
-  /* still frame: every step visible, stacked in normal flow so nothing overlaps */
-  .s{animation:none;opacity:1;transform:none}
-}
-.chat{max-width:440px;margin:0 auto;background:var(--card);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:82%;padding:10px 14px;border-radius:16px;font-size:15px}
-.msg.me{align-self:flex-end;background:var(--bubble-me);color:var(--bubble-me-fg);border-bottom-right-radius:4px}
-.msg.max{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
-.chat .s{animation-duration:12s}
-/* ===== 4 CHAT MOCK — END ===== */
-
 /* ===== 5 FOOTER — START ===== */
 footer{border-top:1px solid var(--line);padding:48px 0 56px;font-size:14px}
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
@@ -137,21 +118,6 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;font-size:14px}
   </div>
 </section>
 <!-- ===== 3 BELIEF — END ===== -->
-
-<!-- ===== 4 CHAT MOCK — START ===== -->
-<section id="chat">
-  <div class="wrap">
-    <h2 style="text-align:center">Just ask</h2>
-    <p class="sub" style="text-align:center">Talk to Max like a friend who's good at everything.</p>
-    <div class="chat" aria-label="Example chat">
-      <div class="msg me s s1">I have a midterm Friday and a shift Thursday. Help?</div>
-      <div class="msg max s s2">Yep. I'd study Wed night and Thu morning. Want me to block it?</div>
-      <div class="msg me s s3">Do it.</div>
-      <div class="msg max s s4">Done. Two study blocks added, and I'll nudge you Wednesday at 7.</div>
-    </div>
-  </div>
-</section>
-<!-- ===== 4 CHAT MOCK — END ===== -->
 
 </main>
 
