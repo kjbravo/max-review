@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>KJ's Max template: copy my agent team</title>
-<meta name="description" content="KJ's Max template: a six-seat agent org run by Max, plus five helper agents. Copy the setup into your own Max.">
+<title>KJ's Max template: copy my Max in one tap</title>
+<meta name="description" content="Here&#x27;s how I set up my Max. Copy it in one tap and make it yours.">
+<link rel="canonical" href="https://kjbravo.github.io/max-review/templates/kj.html">
+<meta property="og:title" content="KJ&#x27;s Max template">
+<meta property="og:description" content="Here&#x27;s how I set up my Max. Copy it in one tap and make it yours.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0c0c0e">
 <!-- Icons: Max logo from https://evolvemax.com (favicon.svg 64px, apple-touch-icon.png downscaled to 120px), palette-optimised PNG, embedded inline: no external requests -->
@@ -16,7 +19,7 @@
   its own styles or script) a matching "START/END" block in <style> and <script>.
   To remove a section: delete from its START comment to its END comment in each
   of the three places. Nothing else depends on it.
-  Sections: 1 TOP BAR · 2 HERO (with the #get button) · 2b CAMPUS PICKER · 3 FOOTER
+  Sections: 1 TOP BAR · 2 HERO (Copy my Max + Share buttons) · 2b TEMPLATE · 3 FOOTER
 -->
 
 <style>
@@ -110,37 +113,31 @@ main::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none
 /* ===== 2 HERO — END ===== */
 
 /* ===== 2b TEMPLATE — START ===== */
-/* same hairline language as the pillars on the other pages (1px border, 14px top-left tick, same type scale) */
+/* mobile first, built to be read off a phone screen in a video: big plain headings, one-line cards, one copy button */
 main{justify-content:flex-start}
 .hero{padding-top:clamp(24px,6vh,72px)}
 .dl{display:flex;gap:clamp(8px,.8vw,16px);justify-content:center;flex-wrap:wrap}
-.by{color:var(--muted);font-size:13px;letter-spacing:.04em;text-transform:uppercase;font-weight:500;margin-bottom:var(--s2)}
-.tpl{max-width:1320px;margin:0 auto;padding:clamp(40px,8vh,96px) 0 clamp(24px,4vh,48px)}
-.tpl h2.sec{font-size:clamp(20px,.8vw + 12px,28px);line-height:1.2;font-weight:600;letter-spacing:-.03em;margin:clamp(40px,7vh,80px) 0 var(--s1)}
+button.btn{font-family:inherit;border:0;cursor:pointer}
+.url{margin-top:var(--s2);color:var(--muted);font-size:clamp(14px,.4vw + 9px,17px);letter-spacing:.01em}
+.tpl{max-width:1100px;margin:0 auto;padding:clamp(40px,8vh,96px) 0 clamp(24px,4vh,48px)}
+.tpl h2.sec{font-size:clamp(28px,2vw + 16px,44px);line-height:1.1;font-weight:600;letter-spacing:-.03em;margin:clamp(48px,8vh,88px) 0 var(--s2)}
 .tpl h2.sec:first-child{margin-top:0}
-.tpl p.lead{color:var(--muted);font-size:clamp(15px,.4vw + 10px,18px);line-height:1.5;max-width:48em;margin-bottom:var(--s3)}
-.tpl pre.org{font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--fg);overflow-x:auto;padding:var(--s2) 0}
+.tpl p.lead{color:var(--muted);font-size:clamp(16px,.4vw + 11px,19px);line-height:1.5;max-width:44em;margin-bottom:var(--s3)}
+.tpl p.lead b{color:var(--fg);font-weight:600}
 .card{border:1px solid rgba(242,242,244,.11);background:linear-gradient(rgba(242,242,244,.5),rgba(242,242,244,.5)) 0 0/14px 1px no-repeat border-box,rgba(255,255,255,.012);padding:clamp(16px,1.5vw,28px)}
 .seats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.2vw,20px);list-style:none}
-.helpers{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,1.2vw,20px);list-style:none}
-.card h3{font-size:clamp(15px,.45vw + 10px,19px);line-height:1.3;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
-.card p,.card li{font-size:clamp(13px,.3vw + 8.5px,15px);line-height:1.45;color:var(--muted);letter-spacing:-.005em}
-.card dl{margin-top:var(--s2);display:grid;gap:10px}
-.card dt{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg);font-weight:500;opacity:.8}
-.card dd{font-size:clamp(13px,.3vw + 8.5px,15px);line-height:1.45;color:var(--muted)}
-.rules{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(12px,1.2vw,20px)}
-.steps{display:grid;gap:clamp(12px,1.2vw,20px)}
+.card h3{font-size:clamp(18px,.5vw + 13px,22px);line-height:1.3;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
+.card p{font-size:clamp(15px,.3vw + 10.5px,17px);line-height:1.45;color:var(--muted);letter-spacing:-.005em}
 .step-h{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);margin-bottom:var(--s1)}
 .step-h h3{margin:0}
-.copy{font:inherit;font-size:13px;font-weight:500;color:var(--fg);background:transparent;border:0;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(242,242,244,.46);padding:4px 12px;cursor:pointer}
-.copy:hover{box-shadow:inset 0 0 0 1px rgba(242,242,244,.8)}
-.step pre{white-space:pre-wrap;word-wrap:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
-.mine{list-style:none;display:grid;gap:10px;max-width:56em}
-.mine li{color:var(--muted);font-size:clamp(14px,.3vw + 9.5px,16px);line-height:1.5}
+.copy{font:inherit;font-size:15px;font-weight:600;color:var(--bg);background:var(--fg);border:0;border-radius:2px;padding:8px 18px;min-height:40px;cursor:pointer;flex:none}
+.step pre{white-space:pre-wrap;word-wrap:break-word;font:15px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+.mine{list-style:none;display:grid;gap:12px;max-width:44em}
+.mine li{color:var(--muted);font-size:clamp(16px,.4vw + 11px,19px);line-height:1.5}
 .mine b{color:var(--fg);font-weight:600}
 .note{margin-top:clamp(32px,6vh,64px);color:var(--muted);font-size:13px;line-height:1.5}
-@media (max-width:1040px){.seats{grid-template-columns:repeat(2,1fr)}.helpers{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){.seats,.helpers,.rules{grid-template-columns:1fr}.card{padding:12px 14px}}
+@media (max-width:1040px){.seats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.seats{grid-template-columns:1fr;gap:8px}.card{padding:12px 14px}.step pre{font-size:14px}}
 /* ===== 2b TEMPLATE — END ===== */
 
 /* ===== 3 FOOTER — START ===== */
@@ -192,10 +189,10 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(20px + env(safe-area
 <!-- ===== 2 HERO — START ===== -->
 <section class="hero" id="hero">
   <div class="wrap">
-    <p class="by">by KJ · mock creator · v1.0.0</p>
     <h1 aria-label="KJ's Max template"><span class="w" style="--i:0">KJ&#x27;s</span> <span class="w" style="--i:1"><span class="hl-logo" aria-hidden="true"></span>Max</span> <span class="w" style="--i:2">template</span></h1>
-    <p class="sub">My agent team, ready to copy: six seats run by Max as COO, plus five personal helpers. Setup only, no data.</p>
-    <div class="dl"><a class="btn btn-black" href="#setup">Copy the setup</a><a class="btn btn-grey" href="kj-max-template.md" download>Download .md</a><a class="btn btn-grey" href="kj-max-template.json" download>Download .json</a></div>
+    <p class="sub">Here&#x27;s how I set up my Max. Copy it in one tap and make it yours.</p>
+    <div class="dl"><button class="btn btn-black" type="button" id="copy-all">Copy my Max</button><button class="btn btn-grey" type="button" id="share-btn">Share</button></div>
+    <p class="url">kjbravo.github.io/max-review/kj</p>
   </div>
 </section>
 <!-- ===== 2 HERO — END ===== -->
@@ -203,83 +200,32 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(20px + env(safe-area
 <!-- ===== 2b TEMPLATE — START ===== -->
 <section class="wrap" aria-label="The template">
  <div class="tpl">
-  <h2 class="sec">How I use Max</h2>
-  <p class="lead">Max works for me all day. It builds a team of agents, I manage them all from one place, and Max changes itself to fit what I need, always asking first. I run my work as a small company: I&#x27;m the CEO, Max is the COO, and each workstream has its own agent seat with one metric and one gate. The agents draft, research and track, and I approve anything that leaves the building: no message, post, offer, payment or contract goes out without my yes. Every morning I get a short digest of what each seat prepared or is stuck on; every Monday I review each seat&#x27;s metric against its gate and decide what to merge, split, add or retire.</p>
-  <pre class="org">CEO (you, human): approves anything external and any spend
-└── COO (Max): runs the agent org, daily digest, Monday review, approvals queue
-    ├── Distribution: Students (TikTok), Creators (YouTube, with Media), Partnerships
-    ├── Sales: Enterprise
-    └── Support: Metrics, Evolution (with Site)</pre>
-
-  <h2 class="sec">The six seats</h2>
-  <p class="lead">Each seat owns one metric and one gate. Values in [brackets] are yours to fill in.</p>
+  <h2 class="sec">The team</h2>
   <ul class="seats">
-    <li class="card"><h3>Students (TikTok)</h3><p>Grows the student base campus by campus through short video.</p>
-      <dl><dt>First deliverable</dt><dd>Top [N] target campuses, ambassador application, [N] short-video scripts, starter template pack</dd><dt>Metric shape</dt><dd>Cost per activated student under $[X]; k-factor &gt;= [Y] on one campus</dd><dt>Guardrails</dt><dd>Drafts only; approval before anything goes out. No posts, DMs or student outreach without approval.</dd></dl></li>
-    <li class="card"><h3>Creators (YouTube) <span style="color:var(--muted);font-weight:500">(with Media)</span></h3><p>Reaches power users through creators, plus the content calendar and curation.</p>
-      <dl><dt>First deliverable</dt><dd>Creator list of [N] by tier, outreach drafts, creator-code and dashboard spec, 4-week content calendar, &#x27;made with Max&#x27; format</dd><dt>Metric shape</dt><dd>Cost per activated power user under $[X]; posts shipped (baseline first month)</dd><dt>Guardrails</dt><dd>Drafts only; approval before anything goes out. Creators use the product for a week before filming, own words, no scripted reads.</dd></dl></li>
-    <li class="card"><h3>Partnerships</h3><p>Gets you listed where people already look: platforms, directories, marketplaces.</p>
-      <dl><dt>First deliverable</dt><dd>Partner-type map with one ask per partner</dd><dt>Metric shape</dt><dd>Meetings booked</dd><dt>Guardrails</dt><dd>Drafts only; approval before anything goes out.</dd></dl></li>
-    <li class="card"><h3>Enterprise</h3><p>Sells to companies: your first accounts, then a repeatable segment.</p>
-      <dl><dt>First deliverable</dt><dd>Segment map with first [5] target accounts, one-page pilot offer, outreach drafts, security-posture checklist</dd><dt>Metric shape</dt><dd>Pilots signed; 90-day outcome</dd><dt>Guardrails</dt><dd>Drafts only; approval before anything goes out. No customer logos or names until a customer signs and agrees. Never claim a certification you don&#x27;t hold.</dd></dl></li>
-    <li class="card"><h3>Metrics</h3><p>Owns the numbers: funnel, gates, cost per channel.</p>
-      <dl><dt>First deliverable</dt><dd>Dashboard spec and link-tagging scheme</dd><dt>Metric shape</dt><dd>Weekly gate check delivered every Monday</dd><dt>Guardrails</dt><dd>Drafts only; approval before anything goes out. Read and report only.</dd></dl></li>
-    <li class="card"><h3>Evolution <span style="color:var(--muted);font-weight:500">(with Site)</span></h3><p>Max builds Max: coding, builder and reviewer agents; also ships your site pages.</p>
-      <dl><dt>First deliverable</dt><dd>Stress-test log template, specs for the next small changes, site pages with sign-up tracking</dd><dt>Metric shape</dt><dd>Changes approved vs rejected; pages live</dd><dt>Guardrails</dt><dd>Drafts only; approval before anything goes out. Every change is shown to the owner and approved before it ships.</dd></dl></li>
+    <li class="card"><h3>Planner</h3><p>Turns your goals into a weekly plan and keeps your to-do list current.</p></li>
+    <li class="card"><h3>Researcher</h3><p>Finds and sums up what you need to know, with sources.</p></li>
+    <li class="card"><h3>Writer</h3><p>Drafts messages, posts and documents in your voice for you to review.</p></li>
+    <li class="card"><h3>Builder</h3><p>Makes and fixes things: pages, scripts, spreadsheets, small tools.</p></li>
+    <li class="card"><h3>Ops</h3><p>Keeps your inbox, calendar and follow-ups in order and flags what needs you.</p></li>
+    <li class="card"><h3>Coach</h3><p>Checks in on your progress and habits and suggests the next step.</p></li>
   </ul>
 
-  <h2 class="sec">Rules every seat keeps</h2>
-  <ul class="rules">
-    <li class="card"><p>Prepares and drafts only; anything external (messages, posts, offers, payments, contracts) waits for owner approval.</p></li>
-    <li class="card"><p>Keeps a short handoff summary (goal, state, open items, decisions, next steps) up to date.</p></li>
-    <li class="card"><p>Reports weekly in one paragraph to the COO (Max).</p></li>
-    <li class="card"><p>Owns one metric and one gate; output goes to a doc, sheet or planner item, never straight out.</p></li>
-  </ul>
+  <h2 class="sec" id="setup">Copy my Max</h2>
+  <p class="lead">Paste this into your Max. That&#x27;s it.</p>
+  <div class="card step"><div class="step-h"><h3>The whole team, one message</h3><button class="copy" type="button">Copy</button></div><pre id="msg">Set up a small agent team for me and lead it. The agents: Planner (turns my goals into a weekly plan and keeps my to-do list current); Researcher (finds and sums up what I need to know, with sources); Writer (drafts messages, posts and documents in my voice for me to review); Builder (makes and fixes things: pages, scripts, spreadsheets, small tools); Ops (keeps my inbox, calendar and follow-ups in order and flags what needs me); Coach (checks in on my progress and habits and suggests the next step). Ask me which ones I want before you start. Rules for every agent: draft and prepare only; nothing is sent, posted, booked, bought or signed without my yes. Keep a short note of goals, progress and next steps, and use only the accounts I connect. Send me a short update each morning (what&#x27;s done, what&#x27;s stuck, what needs my yes) and a weekly review with what to change.</pre></div>
 
-  <h2 class="sec">How Max runs the seats</h2>
-  <p class="lead">Max is the COO. You are the CEO and approve anything external or any spend.</p>
-  <ul class="seats">
-    <li class="card"><h3>Daily digest</h3><p>[9:00]: what each seat prepared or is blocked on; approvals waiting (flag over 48h); the one decision that unblocks the most.</p></li>
-    <li class="card"><h3>Monday review</h3><p>each seat&#x27;s metric vs gate, what shipped, what broke, top 3 owner decisions; 15 minutes on flow, overlaps, load and proposed seat changes (owner approves).</p></li>
-    <li class="card"><h3>Quarterly</h3><p>Gates passed or missed; seats to add, merge or retire; three bets for next quarter.</p></li>
-    <li class="card"><h3>Workload</h3><p>One queue and one owner per task. Spend cap per seat; hitting it pauses the seat and flags the COO. Cheap models for bulk research, a frontier model for judgement and external copy.</p></li>
-    <li class="card"><h3>COO key results</h3><p>Approvals waiting over 48h = 0. Every digest delivered. Zero external actions without approval.</p></li>
-    <li class="card"><h3>Seat changes</h3><p>Started with eight seats, merged to six: Media into Creators, Site into Evolution. Merged seats are archived with their handoff summaries, never deleted.</p></li>
-  </ul>
-
-  <h2 class="sec">Personal helpers</h2>
-  <p class="lead">They work on the accounts you connect in your own Max. Nothing of mine comes with them.</p>
-  <ul class="helpers">
-    <li class="card"><h3>📥 Inbox</h3><p>Triages my mail and flags the replies that are due.</p></li>
-    <li class="card"><h3>📅 Calendar</h3><p>Protects my focus time and finds slots for meetings.</p></li>
-    <li class="card"><h3>🤝 People</h3><p>Tracks what is owed to whom: favours, follow-ups and promises.</p></li>
-    <li class="card"><h3>🛠️ Ops</h3><p>Watches my machines and jobs and tells me when something needs me.</p></li>
-    <li class="card"><h3>✈️ Travel</h3><p>Finds hotels and flights, and [my routine] nearby wherever I am.</p></li>
-  </ul>
-
-  <h2 class="sec" id="setup">Set it up in your Max</h2>
-  <p class="lead">Send each message to your Max, one at a time. Fill in the [brackets] first, or leave them and let the seat ask you.</p>
-  <div class="steps">
-    <div class="card step"><div class="step-h"><h3>0. Set up the org</h3><button class="copy" type="button">Copy</button></div><pre>Set up an agent org for me. I&#x27;m the CEO and approve anything external or any spend. You are the COO: run the seats, send me a daily digest at [9:00] with what each seat prepared or is blocked on and approvals waiting (flag anything over 48h), and a Monday review of each seat&#x27;s metric against its gate, what shipped, what broke, and proposed seat changes for me to approve. Show it as an org chart in the Agents tab with three groups: Distribution, Sales, Support.</pre></div>
-    <div class="card step"><div class="step-h"><h3>1. Students (TikTok)</h3><button class="copy" type="button">Copy</button></div><pre>Create an agent called &quot;Students (TikTok)&quot; with this brief: Grows the student base campus by campus through short video. First: list of my top [N] target campuses, an ambassador application, [N] short-video scripts, a starter template pack. Metric/gate: cost per activated student under $[X], k &gt;= [Y] on one campus before expanding. Prepares and drafts only; anything external (messages, posts, offers, payments, contracts) waits for my approval. Keeps a short handoff summary (goal, state, open items, decisions, next steps) up to date. Reports weekly in one paragraph to the COO (Max).</pre></div>
-    <div class="card step"><div class="step-h"><h3>2. Creators (YouTube, with Media)</h3><button class="copy" type="button">Copy</button></div><pre>Create an agent called &quot;Creators (YouTube)&quot; with this brief: Reaches power users through creators, plus the content calendar and curation. First: creator list of [N] by tier, outreach drafts, creator code and dashboard spec, a 4-week content calendar across [my channels], a &quot;made with Max&quot; share format. Metric/gate: cost per activated power user under $[X]; posts shipped (baseline only for the first month). Creators use the product for a week before filming, in their own words, no scripted reads. Prepares and drafts only; anything external (messages, posts, offers, payments, contracts) waits for my approval. Keeps a short handoff summary up to date. Reports weekly in one paragraph to the COO (Max).</pre></div>
-    <div class="card step"><div class="step-h"><h3>3. Partnerships</h3><button class="copy" type="button">Copy</button></div><pre>Create an agent called &quot;Partnerships&quot; with this brief: Gets me listed where people already look. First: map of partner types (supply, directories and marketplaces, expert workflows, open-weight models, standards), one ask per partner, top [N] ranked. Metric/gate: meetings booked. Prepares and drafts only; anything external (messages, posts, offers, payments, contracts) waits for my approval. Keeps a short handoff summary up to date. Reports weekly in one paragraph to the COO (Max).</pre></div>
-    <div class="card step"><div class="step-h"><h3>4. Enterprise</h3><button class="copy" type="button">Copy</button></div><pre>Create an agent called &quot;Enterprise&quot; with this brief: Sells to companies. First: a segment map with my first [5] target accounts in [my segments], a one-page pilot offer, outreach drafts, and a security-posture checklist marking what is confirmed vs to be confirmed. Metric/gate: pilots signed, outcome measured at 90 days. No customer logos or names until a customer signs and agrees; never claim a certification I don&#x27;t hold. Prepares and drafts only; anything external (messages, posts, offers, payments, contracts) waits for my approval. Keeps a short handoff summary up to date. Reports weekly in one paragraph to the COO (Max).</pre></div>
-    <div class="card step"><div class="step-h"><h3>5. Metrics</h3><button class="copy" type="button">Copy</button></div><pre>Create an agent called &quot;Metrics&quot; with this brief: Owns the numbers. First: dashboard spec for sign-ups, activation, k, CAC per channel and active users by source, plus a source tag on every link. Metric/gate: a weekly gate check every Monday. Labels estimates as estimates and replaces them with measured numbers after two weeks. Read and report only; anything external waits for my approval. Keeps a short handoff summary up to date. Reports weekly in one paragraph to the COO (Max).</pre></div>
-    <div class="card step"><div class="step-h"><h3>6. Evolution (with Site)</h3><button class="copy" type="button">Copy</button></div><pre>Create an agent called &quot;Evolution&quot; with this brief: Max builds Max, plus my site. Coding, builder and reviewer agents spec and ship small changes and site pages from my drafts, with sign-up tracking. Keeps a weekly stress-test log (persistence, coordination, reliability, trust, load) and recommends fixes. Metric/gate: changes approved vs rejected; pages live. Every change is shown to me and approved before it ships. Keeps a short handoff summary up to date. Reports weekly in one paragraph to the COO (Max).</pre></div>
-    <div class="card step"><div class="step-h"><h3>7. Helpers (one message)</h3><button class="copy" type="button">Copy</button></div><pre>Create five helper agents: &quot;Inbox&quot; (triages my mail and flags the replies that are due), &quot;Calendar&quot; (protects my focus time and finds slots for meetings), &quot;People&quot; (tracks what is owed to whom: favours, follow-ups and promises), &quot;Ops&quot; (watches my machines and jobs and tells me when something needs me), and &quot;Travel&quot; (finds hotels and flights, and [my routine] nearby wherever I am). They draft and flag; nothing is sent or booked without my yes.</pre></div>
-  </div>
-
-  <h2 class="sec">Make it yours</h2>
+  <h2 class="sec">Good to know</h2>
   <ul class="mine">
-    <li><b>Rename the seats</b> for your work. A researcher might run Literature, Experiments, Grants and Writing; a clinician Admin, Research and Teaching. The pattern is the same: one seat, one metric, one gate.</li>
-    <li><b>Fill the brackets</b> with your own targets. Start with a baseline week and set numbers after Metrics has real data.</li>
-    <li><b>Start small.</b> Two or three seats plus Inbox and Calendar is plenty for week one. Add a seat when a workstream has a clear first deliverable.</li>
-    <li><b>Keep the rules.</b> Drafts only, approval before anything leaves the building, a handoff summary per seat. That&#x27;s what makes it safe to let the team run.</li>
-    <li><b>Evolve it on Mondays.</b> Merge, split or retire seats as the load shifts. Ask Max to change itself; it will ask before it does.</li>
+    <li><b>Max runs the team.</b> It hands out the work and checks in with you.</li>
+    <li><b>You stay in charge.</b> Agents only draft. Nothing goes out without your yes.</li>
+    <li><b>Make it yours.</b> Rename or drop roles, and start with just a few.</li>
   </ul>
 
-  <p class="note">Copying this template copies the agent setup only, never anyone's data, mail, calendar, contacts or credentials. Downloads: <a href="kj-max-template.md" style="text-decoration:underline">kj-max-template.md</a> · <a href="kj-max-template.json" style="text-decoration:underline">kj-max-template.json</a>. Made with Max.</p>
+  <h2 class="sec" id="share">Pass it on</h2>
+  <p class="lead">Send it to a friend or coworker, or put the link in a caption: <b class="link">kjbravo.github.io/max-review/kj</b></p>
+  <div class="card step"><div class="step-h"><h3>Share line</h3><button class="copy" type="button">Copy</button></div><pre id="share-line">This is how I set up my Max: a small agent team you can copy in one tap. https://kjbravo.github.io/max-review/kj</pre></div>
+
+  <p class="note">Copies the setup only, never anyone&#x27;s data, mail, calendar, contacts or logins. Download: <a href="kj-max-template.md" style="text-decoration:underline">.md</a> · <a href="kj-max-template.json" style="text-decoration:underline">.json</a>. Made with Max.</p>
  </div>
 </section>
 <!-- ===== 2b TEMPLATE — END ===== -->
@@ -303,8 +249,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 calc(20px + env(safe-area
 <script>/* headline only: release the compositor hint once the rise is finished */
 document.querySelectorAll(".hero h1 .w").forEach(function(w){w.addEventListener("animationend",function(e){if(e.animationName==="rise"||e.animationName==="fade")w.style.willChange="auto"})})</script>
 <script>/* ===== 2b TEMPLATE — START ===== */
-/* Copy buttons: copy the message above them; falls back to selecting the text if the clipboard is unavailable */
-document.querySelectorAll(".step").forEach(function(s){var b=s.querySelector(".copy"),p=s.querySelector("pre");b.addEventListener("click",function(){var t=p.textContent;function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)}function sel(){var r=document.createRange();r.selectNodeContents(p);var g=getSelection();g.removeAllRanges();g.addRange(r)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,sel)}else sel()})});
+/* Copy buttons copy the message in their card; "Copy my Max" copies the whole-team message; "Share" opens the phone's share sheet (or copies the share line). Falls back to selecting the text if the clipboard is unavailable. */
+function copyFrom(p,b,label){var t=p.textContent;function ok(){b.textContent="Copied";setTimeout(function(){b.textContent=label},1500)}function sel(){p.scrollIntoView({block:"center"});var r=document.createRange();r.selectNodeContents(p);var g=getSelection();g.removeAllRanges();g.addRange(r)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,sel)}else sel()}
+document.querySelectorAll(".step").forEach(function(s){var b=s.querySelector(".copy"),p=s.querySelector("pre");b.addEventListener("click",function(){copyFrom(p,b,"Copy")})});
+var all=document.getElementById("copy-all");all.addEventListener("click",function(){copyFrom(document.getElementById("msg"),all,"Copy my Max")});
+var sh=document.getElementById("share-btn");sh.addEventListener("click",function(){var line=document.getElementById("share-line");if(navigator.share){navigator.share({title:document.title,text:line.textContent}).catch(function(){})}else copyFrom(line,sh,"Share")});
 /* ===== 2b TEMPLATE — END ===== */</script>
 </body>
 </html>

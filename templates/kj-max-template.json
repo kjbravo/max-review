@@ -2,207 +2,41 @@
   "schema": "max-agent-template/1",
   "id": "kj-max-template",
   "name": "KJ's Max template",
-  "creator": "KJ (mock creator)",
-  "version": "1.0.0",
-  "created": "2026-12-14",
-  "summary": "A 6-seat agent org run by Max as COO, plus 5 personal helper agents. Agents draft, research and track; the owner approves anything that leaves the building.",
-  "copies": "Agent setup only: names, briefs, metric shapes and rules. No data, mail, calendar, contacts or credentials.",
-  "placeholders": "Values in [brackets] are for the new owner to fill in.",
-  "coo": {
-    "name": "Max (COO)",
-    "role": "Runs the agent org",
-    "daily_digest": "[9:00]: what each seat prepared or is blocked on; approvals waiting (flag over 48h); the one decision that unblocks the most.",
-    "weekly_review": "Monday: each seat's metric vs gate, what shipped, what broke, top 3 owner decisions; 15 minutes on flow, overlaps, load and proposed seat changes (owner approves).",
-    "quarterly_review": "Gates passed or missed; seats to add, merge or retire; three bets for next quarter.",
-    "key_results": [
-      "Approvals waiting over 48h = 0",
-      "Every digest delivered",
-      "Zero external actions without approval"
-    ],
-    "workload": [
-      "One queue and one owner per task",
-      "Spend cap per seat; hitting it pauses the seat and flags the COO",
-      "Cheap models for bulk research, a frontier model for judgement and external copy"
-    ]
-  },
-  "org_groups": [
-    {
-      "name": "Distribution",
-      "seats": [
-        "Students (TikTok)",
-        "Creators (YouTube)",
-        "Partnerships"
-      ]
-    },
-    {
-      "name": "Sales",
-      "seats": [
-        "Enterprise"
-      ]
-    },
-    {
-      "name": "Support",
-      "seats": [
-        "Metrics",
-        "Evolution"
-      ]
-    }
+  "summary": "Here's how I set up my Max. Copy it in one tap and make it yours.",
+  "link": "https://kjbravo.github.io/max-review/kj",
+  "copies": "Copies the setup only, never anyone's data, mail, calendar, contacts or logins.",
+  "lead": "Max runs the team: hands out the work, sends a short update each morning and a review each week.",
+  "rules": [
+    "Draft and prepare only; nothing is sent, posted, booked, bought or signed without the owner's yes.",
+    "Keep a short note of goals, progress and next steps.",
+    "Use only the accounts the owner connects."
   ],
-  "shared_rules": [
-    "Prepares and drafts only; anything external (messages, posts, offers, payments, contracts) waits for owner approval.",
-    "Keeps a short handoff summary (goal, state, open items, decisions, next steps) up to date.",
-    "Reports weekly in one paragraph to the COO (Max).",
-    "Owns one metric and one gate; output goes to a doc, sheet or planner item, never straight out."
-  ],
-  "seats": [
+  "agents": [
     {
-      "name": "Students (TikTok)",
-      "avatar": "🎓",
-      "group": "Distribution",
-      "description": "Grows the student base campus by campus through short video.",
-      "instructions": "First: list of my top [N] target campuses, an ambassador application, [N] short-video scripts, a starter template pack. Metric/gate: cost per activated student under $[X], k >= [Y] on one campus before expanding.",
-      "first_deliverable": "Top [N] target campuses, ambassador application, [N] short-video scripts, starter template pack",
-      "metric": "Cost per activated student under $[X]; k-factor >= [Y] on one campus",
-      "guardrails": [
-        "Prepares and drafts only; anything external (messages, posts, offers, payments, contracts) waits for owner approval.",
-        "Keeps a short handoff summary (goal, state, open items, decisions, next steps) up to date.",
-        "Reports weekly in one paragraph to the COO (Max).",
-        "Owns one metric and one gate; output goes to a doc, sheet or planner item, never straight out.",
-        "No posts, DMs or student outreach without approval."
-      ]
+      "name": "Planner",
+      "description": "Turns your goals into a weekly plan and keeps your to-do list current."
     },
     {
-      "name": "Creators (YouTube)",
-      "avatar": "🎬",
-      "group": "Distribution",
-      "merged": [
-        "Media"
-      ],
-      "description": "Reaches power users through creators, plus the content calendar and curation.",
-      "instructions": "First: creator list of [N] by tier, outreach drafts, creator code and dashboard spec, a 4-week content calendar across [my channels], a 'made with Max' share format. Metric/gate: cost per activated power user under $[X]; posts shipped (baseline only for the first month).",
-      "first_deliverable": "Creator list of [N] by tier, outreach drafts, creator-code and dashboard spec, 4-week content calendar, 'made with Max' format",
-      "metric": "Cost per activated power user under $[X]; posts shipped (baseline first month)",
-      "guardrails": [
-        "Prepares and drafts only; anything external (messages, posts, offers, payments, contracts) waits for owner approval.",
-        "Keeps a short handoff summary (goal, state, open items, decisions, next steps) up to date.",
-        "Reports weekly in one paragraph to the COO (Max).",
-        "Owns one metric and one gate; output goes to a doc, sheet or planner item, never straight out.",
-        "Creators use the product for a week before filming, own words, no scripted reads."
-      ]
+      "name": "Researcher",
+      "description": "Finds and sums up what you need to know, with sources."
     },
     {
-      "name": "Partnerships",
-      "avatar": "🤝",
-      "group": "Distribution",
-      "description": "Gets you listed where people already look: platforms, directories, marketplaces.",
-      "instructions": "First: map of partner types (supply, directories and marketplaces, expert workflows, open-weight models, standards), one ask per partner, top [N] ranked. Metric/gate: meetings booked.",
-      "first_deliverable": "Partner-type map with one ask per partner",
-      "metric": "Meetings booked",
-      "guardrails": [
-        "Prepares and drafts only; anything external (messages, posts, offers, payments, contracts) waits for owner approval.",
-        "Keeps a short handoff summary (goal, state, open items, decisions, next steps) up to date.",
-        "Reports weekly in one paragraph to the COO (Max).",
-        "Owns one metric and one gate; output goes to a doc, sheet or planner item, never straight out."
-      ]
+      "name": "Writer",
+      "description": "Drafts messages, posts and documents in your voice for you to review."
     },
     {
-      "name": "Enterprise",
-      "avatar": "🏢",
-      "group": "Sales",
-      "description": "Sells to companies: your first accounts, then a repeatable segment.",
-      "instructions": "First: a segment map with my first [5] target accounts in [my segments], a one-page pilot offer, outreach drafts, a security-posture checklist (confirmed vs to be confirmed). Metric/gate: pilots signed, outcome measured at 90 days.",
-      "first_deliverable": "Segment map with first [5] target accounts, one-page pilot offer, outreach drafts, security-posture checklist",
-      "metric": "Pilots signed; 90-day outcome",
-      "guardrails": [
-        "Prepares and drafts only; anything external (messages, posts, offers, payments, contracts) waits for owner approval.",
-        "Keeps a short handoff summary (goal, state, open items, decisions, next steps) up to date.",
-        "Reports weekly in one paragraph to the COO (Max).",
-        "Owns one metric and one gate; output goes to a doc, sheet or planner item, never straight out.",
-        "No customer logos or names until a customer signs and agrees.",
-        "Never claim a certification you don't hold."
-      ]
-    },
-    {
-      "name": "Metrics",
-      "avatar": "📊",
-      "group": "Support",
-      "description": "Owns the numbers: funnel, gates, cost per channel.",
-      "instructions": "First: dashboard spec for sign-ups, activation, k, CAC per channel and active users by source, plus a source tag on every link. Metric/gate: weekly gate check every Monday. Labels estimates as estimates and replaces them with measured numbers after two weeks.",
-      "first_deliverable": "Dashboard spec and link-tagging scheme",
-      "metric": "Weekly gate check delivered every Monday",
-      "guardrails": [
-        "Prepares and drafts only; anything external (messages, posts, offers, payments, contracts) waits for owner approval.",
-        "Keeps a short handoff summary (goal, state, open items, decisions, next steps) up to date.",
-        "Reports weekly in one paragraph to the COO (Max).",
-        "Owns one metric and one gate; output goes to a doc, sheet or planner item, never straight out.",
-        "Read and report only."
-      ]
-    },
-    {
-      "name": "Evolution",
-      "avatar": "🧬",
-      "group": "Support",
-      "merged": [
-        "Site"
-      ],
-      "description": "Max builds Max: coding, builder and reviewer agents; also ships your site pages.",
-      "instructions": "Spec and ship small changes and site pages from my drafts, with sign-up tracking. Keep a weekly stress-test log (persistence, coordination, reliability, trust, load) and recommend fixes. Metric/gate: changes approved vs rejected; pages live.",
-      "first_deliverable": "Stress-test log template, specs for the next small changes, site pages with sign-up tracking",
-      "metric": "Changes approved vs rejected; pages live",
-      "guardrails": [
-        "Prepares and drafts only; anything external (messages, posts, offers, payments, contracts) waits for owner approval.",
-        "Keeps a short handoff summary (goal, state, open items, decisions, next steps) up to date.",
-        "Reports weekly in one paragraph to the COO (Max).",
-        "Owns one metric and one gate; output goes to a doc, sheet or planner item, never straight out.",
-        "Every change is shown to the owner and approved before it ships."
-      ]
-    }
-  ],
-  "helpers": [
-    {
-      "name": "Inbox",
-      "avatar": "📥",
-      "description": "Triages my mail and flags the replies that are due.",
-      "guardrails": [
-        "Drafts and flags only; nothing is sent or booked without the owner's yes.",
-        "Uses only the accounts the new owner connects."
-      ]
-    },
-    {
-      "name": "Calendar",
-      "avatar": "📅",
-      "description": "Protects my focus time and finds slots for meetings.",
-      "guardrails": [
-        "Drafts and flags only; nothing is sent or booked without the owner's yes.",
-        "Uses only the accounts the new owner connects."
-      ]
-    },
-    {
-      "name": "People",
-      "avatar": "🤝",
-      "description": "Tracks what is owed to whom: favours, follow-ups and promises.",
-      "guardrails": [
-        "Drafts and flags only; nothing is sent or booked without the owner's yes.",
-        "Uses only the accounts the new owner connects."
-      ]
+      "name": "Builder",
+      "description": "Makes and fixes things: pages, scripts, spreadsheets, small tools."
     },
     {
       "name": "Ops",
-      "avatar": "🛠️",
-      "description": "Watches my machines and jobs and tells me when something needs me.",
-      "guardrails": [
-        "Drafts and flags only; nothing is sent or booked without the owner's yes.",
-        "Uses only the accounts the new owner connects."
-      ]
+      "description": "Keeps your inbox, calendar and follow-ups in order and flags what needs you."
     },
     {
-      "name": "Travel",
-      "avatar": "✈️",
-      "description": "Finds hotels and flights, and [my routine] nearby wherever I am.",
-      "guardrails": [
-        "Drafts and flags only; nothing is sent or booked without the owner's yes.",
-        "Uses only the accounts the new owner connects."
-      ]
+      "name": "Coach",
+      "description": "Checks in on your progress and habits and suggests the next step."
     }
-  ]
+  ],
+  "setup_message": "Set up a small agent team for me and lead it. The agents: Planner (turns my goals into a weekly plan and keeps my to-do list current); Researcher (finds and sums up what I need to know, with sources); Writer (drafts messages, posts and documents in my voice for me to review); Builder (makes and fixes things: pages, scripts, spreadsheets, small tools); Ops (keeps my inbox, calendar and follow-ups in order and flags what needs me); Coach (checks in on my progress and habits and suggests the next step). Ask me which ones I want before you start. Rules for every agent: draft and prepare only; nothing is sent, posted, booked, bought or signed without my yes. Keep a short note of goals, progress and next steps, and use only the accounts I connect. Send me a short update each morning (what's done, what's stuck, what needs my yes) and a weekly review with what to change.",
+  "share_line": "This is how I set up my Max: a small agent team you can copy in one tap. https://kjbravo.github.io/max-review/kj"
 }
